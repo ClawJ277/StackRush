@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stack Rush — 개인정보 처리방침 / Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #0a0a2e;
+      --surface: #12123a;
+      --accent: #00e5ff;
+      --text: #e0e0f0;
+      --muted: #8888aa;
+      --border: #2a2a5a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 0 16px 64px;
+    }
+    header {
+      text-align: center;
+      padding: 48px 16px 32px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+    header h1 {
+      font-size: 2rem;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+    header p {
+      color: var(--muted);
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    h2 {
+      font-size: 1.2rem;
+      color: var(--accent);
+      margin: 40px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 {
+      font-size: 1rem;
+      color: #c0c0e0;
+      margin: 20px 0 8px;
+    }
+    p { margin-bottom: 12px; }
+    ul {
+      margin: 8px 0 12px 20px;
+    }
+    li { margin-bottom: 6px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .lang-toggle {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .lang-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+    }
+    [lang-section] { display: none; }
+    [lang-section].visible { display: block; }
+    .effective-date {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .highlight-box {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Stack Rush: Tap &amp; Build</h1>
+    <p>개인정보 처리방침 / Privacy Policy</p>
+  </header>
+
+  <div class="container">
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('ko')">한국어</button>
+      <button class="lang-btn" onclick="setLang('en')">English</button>
+    </div>
+
+    <!-- ===== KOREAN ===== -->
+    <div lang-section="ko" class="visible">
+      <div class="effective-date">
+        시행일: 2025년 1월 1일 &nbsp;|&nbsp; 최종 수정: 2025년 1월 1일
+      </div>
+
+      <div class="highlight-box">
+        Stack Rush는 사용자의 개인정보를 최소한으로 수집합니다. 게임 점수, 선택적 닉네임, 그리고 광고 최적화를 위한 식별자만 처리합니다.
+      </div>
+
+      <h2>1. 수집하는 개인정보</h2>
+
+      <h3>1.1 게임 데이터</h3>
+      <ul>
+        <li><strong>게임 점수 및 블록 수</strong>: 글로벌 리더보드 등록 목적으로 Firebase Realtime Database에 저장됩니다.</li>
+        <li><strong>닉네임</strong>: 리더보드 표시용으로 선택적으로 입력 가능합니다. 입력하지 않으면 "익명"으로 처리됩니다.</li>
+        <li><strong>코인 잔액 및 구매 이력</strong>: 기기 로컬 저장소(localStorage)에만 저장되며 서버에 전송되지 않습니다.</li>
+      </ul>
+
+      <h3>1.2 광고 식별자</h3>
+      <ul>
+        <li><strong>IDFA (iOS)</strong>: Apple의 앱 추적 투명성(ATT) 프레임워크에 따라 명시적 동의 후에만 수집합니다. 거부 시 광고는 계속 표시되나 개인화되지 않습니다.</li>
+        <li><strong>GAID (Android)</strong>: Google Play 광고 ID. 기기 설정에서 광고 추적을 제한할 수 있습니다.</li>
+        <li>광고 식별자는 Google AdMob이 광고 관련성 향상 목적으로 사용합니다.</li>
+      </ul>
+
+      <h3>1.3 구매 정보</h3>
+      <ul>
+        <li>인앱 구매는 Apple App Store / Google Play를 통해 처리됩니다.</li>
+        <li>결제 수단, 카드 번호 등 금융 정보는 당사 서버에 전달되지 않습니다.</li>
+        <li>구매 영수증은 플랫폼(Apple/Google)이 관리합니다.</li>
+        <li>구매 여부(예: 광고 제거 완료)는 기기 로컬에만 저장됩니다.</li>
+      </ul>
+
+      <h3>1.4 Firebase 애널리틱스</h3>
+      <ul>
+        <li>앱 사용 개선을 위해 Firebase Analytics를 통해 이벤트 데이터를 수집합니다:</li>
+        <li><code>first_open</code>: 앱 최초 실행</li>
+        <li><code>level_complete</code>: 게임 종료 시 점수/블록 수</li>
+        <li><code>ad_watched</code>: 리워드 광고 시청 완료</li>
+        <li><code>iap_purchase</code>: 인앱 구매 완료 (상품 ID만 기록, 금액 미포함)</li>
+        <li>수집된 이벤트 데이터는 익명화되어 처리됩니다.</li>
+      </ul>
+
+      <h2>2. Google AdMob</h2>
+      <p>
+        본 앱은 Google LLC의 광고 서비스인 Google AdMob을 사용합니다. AdMob은 광고 게재를 위해 다음 데이터를 수집할 수 있습니다:
+      </p>
+      <ul>
+        <li>광고 식별자 (IDFA/GAID)</li>
+        <li>IP 주소 (국가 수준 위치 추정용)</li>
+        <li>기기 정보 (모델, OS 버전)</li>
+        <li>앱 사용 데이터</li>
+      </ul>
+      <p>
+        AdMob의 데이터 처리에 대한 자세한 내용은 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>을 참조하세요.
+      </p>
+      <p>
+        광고 개인화를 거부하려면: iOS는 설정 → 개인정보 보호 및 보안 → 추적에서 앱별로 거부 가능하며, Android는 설정 → Google → 광고에서 광고 ID를 재설정하거나 삭제할 수 있습니다.
+      </p>
+
+      <h2>3. Firebase (Google LLC)</h2>
+      <p>
+        글로벌 리더보드 및 앱 분석을 위해 Google Firebase 서비스를 사용합니다. Firebase는 EU 표준계약조항(SCC) 및 구글의 데이터 처리 약관에 따라 데이터를 처리합니다.
+      </p>
+      <ul>
+        <li>Firebase Realtime Database: 리더보드 점수 저장</li>
+        <li>Firebase Analytics: 앱 사용 이벤트 수집 (익명)</li>
+      </ul>
+
+      <h2>4. 제3자 공유</h2>
+      <p>당사는 다음 경우를 제외하고 개인정보를 제3자에게 판매하거나 공유하지 않습니다:</p>
+      <ul>
+        <li>법적 요구 또는 법원 명령에 따른 공개</li>
+        <li>위에 명시된 서비스 제공자(Google Firebase, Google AdMob)와의 처리 위탁</li>
+      </ul>
+
+      <h2>5. 데이터 보관</h2>
+      <ul>
+        <li><strong>리더보드 데이터</strong>: 앱이 활성 상태인 동안 보관. 앱 삭제 시 로컬 데이터는 즉시 삭제되나 서버 데이터(닉네임·점수)는 90일 후 자동 삭제됩니다.</li>
+        <li><strong>로컬 데이터</strong>: 기기에서 앱 삭제 시 모두 삭제됩니다.</li>
+      </ul>
+
+      <h2>6. 아동 개인정보 보호</h2>
+      <p>
+        Stack Rush는 만 4세 이상 이용 가능한 앱이나, 만 13세 미만 아동을 대상으로 개인정보를 의도적으로 수집하지 않습니다. 만 13세 미만 아동의 보호자는 자녀의 IDFA/GAID 공유를 기기 설정에서 제한할 것을 권장합니다.
+      </p>
+
+      <h2>7. 귀하의 권리</h2>
+      <ul>
+        <li>리더보드에 등록된 닉네임 및 점수 삭제 요청</li>
+        <li>광고 개인화 거부 (기기 설정에서 가능)</li>
+        <li>GDPR 적용 대상자: 데이터 열람, 수정, 삭제, 이동 권리</li>
+      </ul>
+      <p>요청 사항은 아래 연락처로 이메일을 보내주세요.</p>
+
+      <h2>8. 문의</h2>
+      <p>
+        개인정보 관련 문의: <a href="mailto:privacy@tapbuild.studio">privacy@tapbuild.studio</a>
+      </p>
+
+      <h2>9. 방침 변경</h2>
+      <p>
+        본 방침이 변경되는 경우 앱 업데이트 노트 또는 이 페이지를 통해 사전 고지합니다. 중요한 변경 사항은 앱 내 알림으로 안내됩니다.
+      </p>
+    </div>
+
+    <!-- ===== ENGLISH ===== -->
+    <div lang-section="en">
+      <div class="effective-date">
+        Effective Date: January 1, 2025 &nbsp;|&nbsp; Last Updated: January 1, 2025
+      </div>
+
+      <div class="highlight-box">
+        Stack Rush collects minimal personal information: game scores, an optional nickname, and advertising identifiers for ad optimization only.
+      </div>
+
+      <h2>1. Information We Collect</h2>
+
+      <h3>1.1 Game Data</h3>
+      <ul>
+        <li><strong>Game scores and block counts</strong>: Stored in Firebase Realtime Database for the global leaderboard.</li>
+        <li><strong>Nickname</strong>: Optional display name for the leaderboard. If not provided, "Anonymous" is used.</li>
+        <li><strong>Coin balance and purchase history</strong>: Stored locally on your device (localStorage) only — never transmitted to any server.</li>
+      </ul>
+
+      <h3>1.2 Advertising Identifiers</h3>
+      <ul>
+        <li><strong>IDFA (iOS)</strong>: Collected only with your explicit consent under Apple's App Tracking Transparency (ATT) framework. Declining does not affect gameplay; ads will be shown but will not be personalized.</li>
+        <li><strong>GAID (Android)</strong>: Google's advertising identifier. You can reset or delete it in device Settings → Google → Ads.</li>
+        <li>Advertising identifiers are used by Google AdMob solely to improve ad relevance.</li>
+      </ul>
+
+      <h3>1.3 Purchase Information</h3>
+      <ul>
+        <li>All in-app purchases are processed by Apple App Store or Google Play.</li>
+        <li>We never receive your payment details, card numbers, or financial information.</li>
+        <li>Purchase receipts are managed by Apple/Google.</li>
+        <li>Purchase status (e.g., ads removed) is stored locally on your device only.</li>
+      </ul>
+
+      <h3>1.4 Firebase Analytics</h3>
+      <ul>
+        <li>We use Firebase Analytics to improve the app experience. Events collected:</li>
+        <li><code>first_open</code>: First app launch</li>
+        <li><code>level_complete</code>: Score and block count at game end</li>
+        <li><code>ad_watched</code>: Rewarded ad completion</li>
+        <li><code>iap_purchase</code>: In-app purchase (product ID only, no financial data)</li>
+        <li>All analytics data is anonymized before processing.</li>
+      </ul>
+
+      <h2>2. Google AdMob</h2>
+      <p>
+        This app uses Google AdMob (Google LLC) to serve advertisements. AdMob may collect:
+      </p>
+      <ul>
+        <li>Advertising identifiers (IDFA/GAID)</li>
+        <li>IP address (for country-level location estimation)</li>
+        <li>Device information (model, OS version)</li>
+        <li>App usage signals</li>
+      </ul>
+      <p>
+        For details on how Google processes this data, see the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.
+      </p>
+      <p>
+        To opt out of personalized ads: on iOS, go to Settings → Privacy &amp; Security → Tracking; on Android, go to Settings → Google → Ads to reset or delete your advertising ID.
+      </p>
+
+      <h2>3. Firebase (Google LLC)</h2>
+      <p>
+        We use Google Firebase services for the global leaderboard and analytics. Firebase processes data under Google's Data Processing Terms and EU Standard Contractual Clauses (SCCs).
+      </p>
+      <ul>
+        <li>Firebase Realtime Database: Stores leaderboard scores and nicknames</li>
+        <li>Firebase Analytics: Collects anonymized app usage events</li>
+      </ul>
+
+      <h2>4. Third-Party Sharing</h2>
+      <p>We do not sell or share personal information with third parties except:</p>
+      <ul>
+        <li>As required by law or court order</li>
+        <li>With the service providers named above (Google Firebase, Google AdMob) under data processing agreements</li>
+      </ul>
+
+      <h2>5. Data Retention</h2>
+      <ul>
+        <li><strong>Leaderboard data</strong>: Retained while the app is active. Local data is deleted immediately when you uninstall the app. Server data (nickname + score) is automatically deleted after 90 days of inactivity.</li>
+        <li><strong>Local device data</strong>: Deleted when you uninstall the app.</li>
+      </ul>
+
+      <h2>6. Children's Privacy</h2>
+      <p>
+        Stack Rush is rated 4+ / Everyone, but we do not knowingly collect personal information from children under 13. Parents of children under 13 are encouraged to restrict IDFA/GAID sharing via device settings.
+      </p>
+
+      <h2>7. Your Rights</h2>
+      <ul>
+        <li>Request deletion of your leaderboard nickname and scores</li>
+        <li>Opt out of ad personalization (via device settings)</li>
+        <li>GDPR (EU/EEA users): Right to access, rectification, erasure, and data portability</li>
+        <li>CCPA (California users): Right to know, delete, and opt out of sale of personal information</li>
+      </ul>
+      <p>To exercise any of these rights, contact us at the email below.</p>
+
+      <h2>8. Contact</h2>
+      <p>
+        Privacy inquiries: <a href="mailto:privacy@tapbuild.studio">privacy@tapbuild.studio</a>
+      </p>
+
+      <h2>9. Policy Updates</h2>
+      <p>
+        If we make material changes to this policy, we will notify you via an app update note or an in-app notification. Continued use of the app after changes take effect constitutes acceptance of the updated policy.
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 TapBuild Studio · Stack Rush: Tap &amp; Build</p>
+    <p style="margin-top:8px;">
+      <a href="mailto:privacy@tapbuild.studio">privacy@tapbuild.studio</a>
+    </p>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.querySelectorAll('[lang-section]').forEach(el => {
+        el.classList.toggle('visible', el.getAttribute('lang-section') === lang);
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.toLowerCase().includes(lang === 'ko' ? '한' : 'en'));
+      });
+    }
+  </script>
+</body>
+</html>

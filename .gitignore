@@ -1,0 +1,26 @@
+# 환경 변수 (Firebase 키 등 민감 정보) — 절대 커밋 금지
+.env.local
+.env.*.local
+
+# Vite 빌드 결과물
+dist/
+dist-ssr/
+
+# Node 모듈
+node_modules/
+
+# Capacitor 네이티브 빌드 (각 개발자 로컬 환경에서 생성)
+ios/
+android/
+
+# 서명 키 — 절대 커밋 금지
+*.keystore
+*.jks
+
+# macOS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

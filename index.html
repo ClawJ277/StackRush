@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0A0A1A">
+  <title>Stack Rush: Tap &amp; Build</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── Canvas + HUD ── -->
+    <div id="game-layer">
+      <canvas id="gameCanvas"></canvas>
+
+      <div id="hud" class="hidden">
+        <div id="hud-score">
+          <div class="hud-val" id="score-value">0</div>
+          <div class="hud-lbl">점수</div>
+        </div>
+        <div id="hud-combo" class="hidden">
+          <div class="hud-val combo-val" id="combo-value">×2</div>
+          <div class="hud-lbl">콤보</div>
+        </div>
+        <div id="hud-best">
+          <div class="hud-lbl">최고</div>
+          <div class="hud-val" id="best-value">0</div>
+        </div>
+      </div>
+
+      <div id="perfect-popup" class="hidden">PERFECT!</div>
+
+      <!-- ── Tutorial overlay (first-run only) ── -->
+      <div id="tutorial-overlay" class="hidden">
+        <div id="tut-hand" class="tut-hand">
+          <div class="tut-tap-icon">👆</div>
+          <div class="tut-ripple"></div>
+          <div class="tut-ripple tut-ripple-2"></div>
+        </div>
+        <div id="tut-msg" class="tut-msg">탭해서 블록을 쌓아보세요!</div>
+        <div class="tut-progress">
+          <span class="tut-dots">
+            <span class="tut-dot" id="tut-d1"></span>
+            <span class="tut-dot" id="tut-d2"></span>
+            <span class="tut-dot" id="tut-d3"></span>
+            <span class="tut-dot" id="tut-d4"></span>
+            <span class="tut-dot" id="tut-d5"></span>
+          </span>
+          <span id="tut-step-lbl" class="tut-step-lbl">0 / 5</span>
+        </div>
+        <button id="btn-tut-skip" class="tut-skip-btn">건너뛰기</button>
+      </div>
+    </div>
+
+    <!-- ── MENU SCREEN ── -->
+    <div id="screen-menu" class="screen active">
+      <div class="menu-bg"></div>
+      <div class="menu-content">
+        <div class="game-logo">
+          <div class="logo-tower">
+            <div class="lb" style="width:120px;background:#E63946;left:0px"></div>
+            <div class="lb" style="width:100px;background:#F4A261;left:10px"></div>
+            <div class="lb" style="width:80px;background:#E9C46A;left:20px"></div>
+            <div class="lb" style="width:60px;background:#2A9D8F;left:30px"></div>
+            <div class="lb" style="width:40px;background:#457B9D;left:40px"></div>
+          </div>
+          <h1>Stack Rush</h1>
+          <p class="logo-sub">Tap &amp; Build</p>
+        </div>
+
+        <div class="best-badge">
+          <span class="best-lbl">최고 기록</span>
+          <span id="menu-best">0</span>
+          <span class="best-lbl">점</span>
+        </div>
+
+        <!-- Streak attendance badge -->
+        <button id="btn-streak" class="streak-badge-btn">
+          <span class="streak-fire">🔥</span>
+          <strong id="menu-streak">0</strong>
+          <span class="streak-badge-lbl">일 연속 출석</span>
+          <span id="streak-claim-dot" class="streak-claim-dot hidden"></span>
+          <span class="streak-badge-arrow">›</span>
+        </button>
+
+        <button id="btn-play" class="btn btn-play">▶ 플레이</button>
+
+        <div class="menu-row">
+          <button id="btn-shop"        class="btn btn-icon">🪙<br><span>상점</span></button>
+          <button id="btn-missions"    class="btn btn-icon btn-icon-missions">📋<br><span>미션</span></button>
+          <button id="btn-leaderboard" class="btn btn-icon">🏆<br><span>랭킹</span></button>
+          <button id="btn-settings"    class="btn btn-icon">⚙️<br><span>설정</span></button>
+        </div>
+
+        <div class="coin-strip">
+          <span>🪙</span>
+          <span id="menu-coins">0</span>
+        </div>
+      </div>
+
+      <!-- Banner ad slot (bottom) -->
+      <div id="banner-ad" class="banner-ad">
+        <span class="ad-badge">AD</span>
+        <div class="ad-mock-banner">
+          <span class="ad-icon">📱</span>
+          <div>
+            <div class="ad-title">광고 영역 · Google AdMob</div>
+            <div class="ad-sub">실제 앱에서는 광고가 표시됩니다</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── GAME OVER SCREEN ── -->
+    <div id="screen-gameover" class="screen hidden">
+      <div class="go-panel">
+        <h2 class="go-title">게임 오버</h2>
+        <div id="new-record" class="new-record hidden">🎉 신기록!</div>
+
+        <div class="score-card">
+          <div class="sc-row">
+            <span class="sc-lbl">점수</span>
+            <span id="go-score" class="sc-val">0</span>
+          </div>
+          <div class="sc-row">
+            <span class="sc-lbl">최고 기록</span>
+            <span id="go-best" class="sc-val gold">0</span>
+          </div>
+          <div class="sc-row">
+            <span class="sc-lbl">쌓은 블록</span>
+            <span id="go-blocks" class="sc-val">0</span>
+          </div>
+        </div>
+
+        <button id="btn-continue" class="btn btn-rewarded">
+          <span>📺</span> 한 번 더? 광고 보고 부활하기
+        </button>
+        <button id="btn-retry" class="btn btn-primary">🔄 다시 시작</button>
+        <button id="btn-go-home" class="btn btn-ghost">🏠 홈</button>
+
+        <!-- ③ A/B Variant A: gameover IAP upsell banner (shown to 50% of users) -->
+        <div id="go-ab-banner" class="go-ab-banner hidden">
+          <span>광고가 번거롭다면?</span>
+          <button class="go-ab-buy btn-buy" data-product="remove_ads">광고 제거 ₩3,900 →</button>
+        </div>
+      </div>
+
+      <!-- ① Soft prompt: appears 5s after declining rewarded ad (max 1/gameover) -->
+      <div id="soft-prompt" class="soft-prompt hidden">
+        <span>🪙 지금 광고 보면 코인 <strong>2배 보너스</strong>!</span>
+        <button id="btn-soft-watch" class="sp-btn">보기</button>
+        <button id="btn-soft-dismiss" class="sp-close">✕</button>
+      </div>
+    </div>
+
+    <!-- ── SHOP SCREEN ── -->
+    <div id="screen-shop" class="screen hidden">
+      <div class="screen-header">
+        <button id="btn-shop-close" class="btn-close">✕</button>
+        <h2>상점</h2>
+        <div class="header-coins">🪙 <span id="shop-coins">0</span></div>
+      </div>
+      <div class="shop-scroll">
+
+        <div class="shop-section">
+          <div class="section-title">프리미엄</div>
+          <div class="shop-item featured" id="item-remove-ads">
+            <div class="item-icon">🚫📺</div>
+            <div class="item-body">
+              <div class="item-name">광고 제거</div>
+              <div class="item-desc">배너 + 전면광고 영구 제거</div>
+            </div>
+            <button class="btn-buy" data-product="remove_ads">₩3,900</button>
+          </div>
+        </div>
+
+        <div class="shop-section">
+          <div class="section-title">코인 충전</div>
+          <div class="shop-item">
+            <div class="item-icon">🎁</div>
+            <div class="item-body">
+              <div class="item-name">스타터 팩 <span class="badge-hot">BEST</span></div>
+              <div class="item-desc">프리미엄 스킨 3종 + 코인 500</div>
+            </div>
+            <button class="btn-buy" data-product="starter_pack">₩1,200</button>
+          </div>
+          <div class="shop-item">
+            <div class="item-icon">🪙</div>
+            <div class="item-body">
+              <div class="item-name">코인 500</div>
+              <div class="item-desc">코인 500개 즉시 지급</div>
+            </div>
+            <button class="btn-buy" data-product="coins_500">₩990</button>
+          </div>
+          <div class="shop-item">
+            <div class="item-icon">🪙</div>
+            <div class="item-body">
+              <div class="item-name">코인 2,000</div>
+              <div class="item-desc">코인 2,000개 즉시 지급</div>
+            </div>
+            <button class="btn-buy" data-product="coins_2000">₩3,300</button>
+          </div>
+          <div class="shop-item">
+            <div class="item-icon">💰</div>
+            <div class="item-body">
+              <div class="item-name">코인 5,000 <span class="badge-bonus">+25%</span></div>
+              <div class="item-desc">코인 5,000개 (4,000개 가격에)</div>
+            </div>
+            <button class="btn-buy" data-product="coins_5000">₩6,600</button>
+          </div>
+        </div>
+
+        <div class="shop-section">
+          <div class="section-title">블록 스킨</div>
+          <div id="skin-list" class="skin-list"></div>
+        </div>
+
+        <div class="shop-section">
+          <div class="section-title">스트릭 보호</div>
+          <div class="shop-item" id="shield-shop-item">
+            <div class="item-icon">🛡️</div>
+            <div class="item-body">
+              <div class="item-name">스트릭 실드 <span id="shield-stock-label" class="shield-stock"></span></div>
+              <div class="item-desc">연속 출석 끊김 방지 (최대 3개 보유)</div>
+            </div>
+            <button class="btn-free" id="btn-buy-shield">🪙 200</button>
+          </div>
+        </div>
+
+        <div class="shop-section">
+          <div class="section-title">무료 코인</div>
+          <div class="shop-item">
+            <div class="item-icon">📺</div>
+            <div class="item-body">
+              <div class="item-name">광고 시청</div>
+              <div class="item-desc">광고 1회 시청 → 코인 50개</div>
+            </div>
+            <button class="btn-free" id="btn-ad-coins">무료</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── LEADERBOARD SCREEN ── -->
+    <div id="screen-leaderboard" class="screen hidden">
+      <div class="screen-header">
+        <button id="btn-lb-close" class="btn-close">✕</button>
+        <h2>🏆 랭킹</h2>
+        <div></div>
+      </div>
+      <div class="lb-wrap">
+        <div class="lb-tabs">
+          <button class="lb-tab active" data-tab="personal">내 기록</button>
+          <button class="lb-tab" data-tab="global">글로벌</button>
+        </div>
+        <div id="lb-list"></div>
+      </div>
+    </div>
+
+    <!-- ── MISSIONS SCREEN ── -->
+    <div id="screen-missions" class="screen hidden">
+      <div class="screen-header">
+        <button id="btn-missions-close" class="btn-close">✕</button>
+        <h2>📋 오늘의 미션</h2>
+        <div class="header-coins">🪙 <span id="missions-coins">0</span></div>
+      </div>
+      <div id="missions-list" class="missions-list"></div>
+      <div id="missions-reset-lbl" class="missions-reset-lbl"></div>
+    </div>
+
+    <!-- ── SETTINGS SCREEN ── -->
+    <div id="screen-settings" class="screen hidden">
+      <div class="screen-header">
+        <button id="btn-settings-close" class="btn-close">✕</button>
+        <h2>⚙️ 설정</h2>
+        <div></div>
+      </div>
+      <div class="settings-list">
+        <div class="setting-row">
+          <span>사운드</span>
+          <label class="toggle"><input type="checkbox" id="toggle-sound" checked><span class="tog-slider"></span></label>
+        </div>
+        <div class="setting-row">
+          <span>진동 (모바일)</span>
+          <label class="toggle"><input type="checkbox" id="toggle-haptic" checked><span class="tog-slider"></span></label>
+        </div>
+        <div class="setting-row">
+          <span>고화질 파티클</span>
+          <label class="toggle"><input type="checkbox" id="toggle-hq" checked><span class="tog-slider"></span></label>
+        </div>
+        <div class="setting-row">
+          <span>닉네임</span>
+          <div class="nickname-row">
+            <span id="nickname-display" class="nickname-val">설정 안됨</span>
+            <button id="btn-nickname-edit" class="btn-nickname-edit">수정</button>
+          </div>
+        </div>
+        <div class="settings-divider"></div>
+        <button id="btn-restore" class="btn btn-ghost full">구매 복원</button>
+        <div class="settings-ver">Stack Rush v1.0.0 · 인디 빌드</div>
+      </div>
+    </div>
+
+    <!-- ── AD OVERLAY (Interstitial / Rewarded) ── -->
+    <div id="ad-overlay" class="hidden">
+      <div id="ad-modal">
+        <div class="ad-type-row">
+          <span id="ad-type-label">전면 광고</span>
+          <div id="ad-timer-badge"><span id="ad-countdown">5</span></div>
+        </div>
+        <div class="ad-full-body">
+          <div class="ad-full-icon">📱</div>
+          <div class="ad-full-brand">광고 시뮬레이션</div>
+          <div class="ad-full-desc">실제 앱에서는<br>Google AdMob / Unity Ads가 표시됩니다</div>
+          <div class="ad-sdk-row">
+            <span class="sdk-badge">AdMob</span>
+            <span class="sdk-badge">Unity Ads</span>
+            <span class="sdk-badge">MAX</span>
+          </div>
+          <div id="ad-cta" class="ad-cta">지금 다운로드 →</div>
+        </div>
+        <div id="ad-reward-bar" class="hidden">
+          <span>🎁</span> <span id="reward-msg">광고를 끝까지 시청하면 보상을 드립니다</span>
+        </div>
+        <button id="ad-close-btn" class="ad-close-btn hidden">✕ 닫기</button>
+      </div>
+    </div>
+
+    <!-- ── A/B VARIANT B POPUP (shown once at 10 games played, 50% of users) ── -->
+    <div id="ab-popup" class="modal-wrap hidden">
+      <div class="modal-box">
+        <div class="modal-icon">🎁</div>
+        <h3>10판 달성 축하해요!</h3>
+        <p>스타터팩 구매 시<br>전면광고 <strong>50% 감소</strong> + 코인 500 즉시 지급</p>
+        <div class="ab-popup-note">⏰ 지금만 특별 제안</div>
+        <div class="modal-btns">
+          <button id="btn-ab-buy"  class="btn btn-primary">스타터팩 ₩1,200</button>
+          <button id="btn-ab-skip" class="btn btn-ghost">나중에</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── STREAK CALENDAR MODAL ── -->
+    <div id="streak-modal" class="modal-wrap hidden">
+      <div class="modal-box streak-box">
+        <button id="btn-streak-close" class="btn-close streak-close-btn">✕</button>
+        <div class="streak-header">
+          <div class="streak-fire-big">🔥</div>
+          <div id="streak-num" class="streak-num">0</div>
+          <div class="streak-num-lbl">일 연속 출석!</div>
+        </div>
+        <div id="streak-calendar" class="streak-calendar"></div>
+        <div class="streak-shield-info">
+          🛡️ 스트릭 보호: <span id="streak-shield-count">0</span>개
+          <span class="streak-shield-hint">(하루 결석 시 자동 소모)</span>
+        </div>
+        <button id="btn-streak-claim" class="btn btn-primary streak-claim-btn">오늘 보상 받기 🎁</button>
+      </div>
+    </div>
+
+    <!-- ── NOTIFICATION PERMISSION PROMPT ── -->
+    <div id="notif-prompt" class="modal-wrap hidden">
+      <div class="modal-box">
+        <div class="modal-icon">🔔</div>
+        <h3>알림 허용하기</h3>
+        <p>매일 오후 8시,<br>오늘의 챌린지 알림을 받으세요!</p>
+        <p class="notif-benefit">🔥 연속 출석 스트릭을 절대 놓치지 마세요</p>
+        <div class="modal-btns">
+          <button id="btn-notif-allow" class="btn btn-primary">허용하기</button>
+          <button id="btn-notif-deny"  class="btn btn-ghost">나중에</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PURCHASE MODAL ── -->
+    <div id="purchase-modal" class="modal-wrap hidden">
+      <div class="modal-box">
+        <div class="modal-icon" id="pm-icon">🛒</div>
+        <h3 id="pm-name"></h3>
+        <p id="pm-desc"></p>
+        <div id="pm-price" class="pm-price"></div>
+        <p class="pm-sim-note">⚠️ 시뮬레이션 — 실제 결제 없음</p>
+        <div class="modal-btns">
+          <button id="btn-buy-confirm" class="btn btn-primary">구매하기</button>
+          <button id="btn-buy-cancel"  class="btn btn-ghost">취소</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── NICKNAME MODAL ── -->
+    <div id="nickname-modal" class="modal-wrap hidden">
+      <div class="modal-box">
+        <div class="modal-icon">✏️</div>
+        <h3>닉네임 설정</h3>
+        <p>리더보드에 표시될 이름을 입력하세요<br><small style="color:rgba(255,255,255,0.5)">(최대 10자)</small></p>
+        <input id="nickname-input" class="nickname-input" type="text" maxlength="10"
+               placeholder="닉네임 입력..." autocomplete="off" />
+        <div class="modal-btns">
+          <button id="btn-nickname-save"   class="btn btn-primary">저장</button>
+          <button id="btn-nickname-cancel" class="btn btn-ghost">취소</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TOAST ── -->
+    <div id="toast"></div>
+
+  </div><!-- #app -->
+
+  <!--
+    capacitor.js is injected by `npx cap sync` into the native build.
+    In web dev (vite) it doesn't exist — Capacitor.isNativePlatform() returns false,
+    so all platform guards in monetization.js fall back to web/mock behaviour.
+  -->
+  <script src="capacitor.js" onerror="void 0"></script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

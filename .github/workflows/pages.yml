@@ -1,0 +1,54 @@
+# GitHub Pages 자동 배포 — privacy-policy.html
+#
+# 트리거: main 브랜치에 push될 때마다 자동 실행
+# 결과 URL: https://<GitHub_사용자명>.github.io/<리포지토리명>/privacy-policy.html
+#
+# 최초 1회 설정 방법:
+#   1. GitHub 리포지토리 → Settings → Pages
+#   2. Source: "GitHub Actions" 선택 후 저장
+#   3. 이 파일이 있는 상태로 main 브랜치에 push하면 자동 배포됨
+
+name: Deploy Privacy Policy to GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'privacy-policy.html'   # privacy-policy.html 변경 시에만 실행
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:            # 수동 실행 버튼도 활성화
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare pages directory
+        run: |
+          mkdir -p _site
+          cp privacy-policy.html _site/privacy-policy.html
+          # index.html도 같이 배포 (접속 시 리다이렉트)
+          echo '<meta http-equiv="refresh" content="0; url=privacy-policy.html">' > _site/index.html
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '_site'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
